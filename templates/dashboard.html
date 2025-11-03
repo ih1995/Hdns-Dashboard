@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+{% block title %}Hdns Dashboard{% endblock %}
+{% block content %}
+
+<div class="container-fluid px-4">
+
+    <br><br>
+
+    <div class="card shadow-lg border-0 mb-4" style="background-color:#ededed; border-radius: 10px;">
+        <div class="card-body">
+          <h3 class="fw-bold mb-3" style="color:#000;">What is Hdns - DNS Server</h3>
+          <p class="mb-0" style="color:#000; font-size: 1rem; line-height: 1.7;">
+            <a href="https://gitlab.homayouni.info/homayouni/Hdns" 
+                target="_blank" 
+                style="color:#d91d03; text-decoration:none; font-weight:600;">
+                Hdns
+            </a>
+             is a High‑Performance, production‑oriented DNS responder designed for high concurrency with a single shared UDP socket,
+            fan‑in/fan‑out threading, local A/PTR records, optional wildcard/regex matching, and upstream forwarding.
+            It avoids common pitfalls like uneven kernel packet distribution with SO_REUSEPORT
+            and malformed DNS response formatting that breaks <code>dig</code>.
+          </p>
+        </div>
+      </div>
+
+  <!-- Overview Cards -->
+  <div class="row text-center mb-4">
+    <div class="col-md-6 mb-3">
+      <div class="card h-100 shadow-sm border-0" style="background:linear-gradient(135deg, #1e1e1e, #2a2a2a); color:#fff;">
+        <div class="card-body">
+          <i class="fas fa-list-ol fa-2x mb-2 text-danger"></i>
+          <h5 class="card-title fw-normal text-uppercase mb-1">Total Requests</h5>
+          <h2 class="fw-bold mb-0">{{ total_requests }}</h2>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-3">
+      <div class="card h-100 shadow-sm border-0" style="background:linear-gradient(135deg, #1e1e1e, #2a2a2a); color:#fff;">
+        <div class="card-body">
+          <i class="fas fa-list-ol fa-2x mb-2 text-danger"></i>
+          <h5 class="card-title fw-normal text-uppercase mb-1">Unique IPs</h5>
+          <h2 class="fw-bold mb-0">{{ unique_ips }}</h2>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Top 10 Domains -->
+  <div class="card mb-4 shadow">
+    <div class="card-header bg-gradient text-white" style="background-color:#d91d03;">
+      <i class="fas fa-globe me-2"></i> Top 10 Requested Domains
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Domain</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for d in top_domains %}
+              <tr>
+                <td class="fw-bold">{{ loop.index }}</td>
+                <td>{{ d.domain }}</td>
+                <td>{{ d.count }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="3" class="text-center text-muted">No Data</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top 10 Source IPs -->
+  <div class="card mb-4 shadow">
+    <div class="card-header bg-gradient text-white" style="background-color:#d91d03;">
+      <i class="fas fa-globe me-2"></i> Top 10 Source IPs
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-hover table-bordered align-middle mb-0">
+          <thead class="table-light">
+            <tr>
+              <th>#</th>
+              <th>Source IP</th>
+              <th>Count</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for i in top_ips %}
+              <tr>
+                <td class="fw-bold">{{ loop.index }}</td>
+                <td>{{ i.src_ip }}</td>
+                <td>{{ i.count }}</td>
+              </tr>
+            {% else %}
+              <tr><td colspan="3" class="text-center text-muted">No Data</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}
